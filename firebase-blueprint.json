@@ -1,0 +1,28 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A scheduled medical or ambulance appointment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the appointment." },
+        "patientName": { "type": "string", "description": "Full name of the patient." },
+        "date": { "type": "string", "format": "date", "description": "Scheduled date (YYYY-MM-DD)." },
+        "time": { "type": "string", "description": "Scheduled time (HH:mm)." },
+        "serviceType": { "type": "string", "description": "Type of service (e.g., Ambulance Transport, Check-up)." },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Cancelled"], "description": "Current status." },
+        "contactNumber": { "type": "string", "description": "Patient's contact phone number." },
+        "notes": { "type": "string", "description": "Additional medical notes or pickup instructions." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update." }
+      },
+      "required": ["patientName", "date", "time", "status"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of all booked medical appointments."
+    }
+  }
+}

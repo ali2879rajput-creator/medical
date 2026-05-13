@@ -1,0 +1,6 @@
+{
+  "name": "LA Pulse Voice Assistant",
+  "description": "A reassuring voice-powered AI agent for LA's premier ambulance medical service. Book and confirm medical appointments with ease.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
